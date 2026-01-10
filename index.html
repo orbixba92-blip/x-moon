@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbix Community - Software Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: var(--light);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .tool-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .tool-desc {
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .link-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .mission-box {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #e3f2fd;
+            color: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <div>
+                    <h1>Orbix Community</h1>
+                    <div class="tagline">Software Engineer | Cyber Security | Developer Tools</div>
+                </div>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="tools">
+                    <i class="fas fa-tools"></i> Tools
+                </button>
+                <button class="tab-btn" data-tab="about">
+                    <i class="fas fa-info-circle"></i> Tentang Kami
+                </button>
+                <button class="tab-btn" data-tab="vision">
+                    <i class="fas fa-bullseye"></i> Visi & Misi
+                </button>
+                <button class="tab-btn" data-tab="coding">
+                    <i class="fas fa-laptop-code"></i> Coding Resources
+                </button>
+                <button class="tab-btn" data-tab="register">
+                    <i class="fas fa-user-plus"></i> Pendaftaran
+                </button>
+            </div>
+        </header>
+
+        <!-- TAB TOOLS -->
+        <div id="tools" class="tab-content active">
+            <h2 class="section-title">
+                <i class="fas fa-tools"></i> Developer Tools
+            </h2>
+            <p>Kumpulan tools buatan Orbix Community untuk membantu pekerjaan developer</p>
+            
+            <div class="tools-grid">
+                <!-- Tool 1: Password Generator -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3 class="tool-title">Password Generator</h3>
+                    <p class="tool-desc">Buat password kuat dan aman untuk akun online Anda</p>
+                    
+                    <div class="input-group">
+                        <label>Panjang Password:</label>
+                        <input type="range" id="passLength" min="6" max="32" value="12">
+                        <span id="lengthValue">12 karakter</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="includeUpper" checked> Huruf Besar (A-Z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeLower" checked> Huruf Kecil (a-z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeNumbers" checked> Angka (0-9)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeSymbols" checked> Simbol (!@#$%)
+                        </label>
+                    </div>
+                    
+                    <button class="btn" onclick="generatePassword()">
+                        <i class="fas fa-sync-alt"></i> Generate Password
+                    </button>
+                    
+                    <div class="input-group" style="margin-top: 15px;">
+                        <input type="text" id="generatedPassword" readonly placeholder="Password akan muncul di sini">
+                        <button class="btn btn-success" onclick="copyPassword()" style="margin-top: 10px;">
+                            <i class="fas fa-copy"></i> Copy Password
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool 2: URL Encoder/Decoder -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="tool-title">URL Encoder/Decoder</h3>
+                    <p class="tool-desc">Encode atau decode URL untuk keamanan web</p>
+                    
+                    <div class="input-group">
+                        <textarea id="urlText" placeholder="Masukkan teks atau URL di sini..."></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button class="btn" onclick="encodeURL()">
+                            <i class="fas fa-lock"></i> Encode URL
+                        </button>
+                        <button class="btn btn-warning" onclick="decodeURL()">
+                            <i class="fas fa-unlock"></i> Decode URL
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <textarea id="urlResult" readonly placeholder="Hasil akan muncul di sini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Tool 3: JSON Formatter -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="tool-title">JSON Formatter</h3>
+                    <p class="tool-desc">Format dan validasi JSON agar mudah dibaca</p>
+                    
+                    <div class="input-group">
+                        <textarea id="jsonInput" placeholder='{"name": "John", "age": 30}'></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="formatJSON()">
+                        <i class="fas fa-indent"></i> Format JSON
+                    </button>
+                    
+                    <div class="input-group">
+                        <textarea id="jsonOutput" readonly placeholder="JSON terformat akan muncul di sini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Tool 4: Base64 Converter -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="tool-title">Base64 Converter</h3>
+                    <p class="tool-desc">Encode dan decode teks ke/dari Base64</p>
+                    
+                    <div class="input-group">
+                        <textarea id="base64Input" placeholder="Masukkan teks di sini..."></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button class="btn" onclick="encodeBase64()">
+                            <i class="fas fa-arrow-right"></i> Encode to Base64
+                        </button>
+                        <button class="btn btn-warning" onclick="decodeBase64()">
+                            <i class="fas fa-arrow-left"></i> Decode from Base64
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <textarea id="base64Output" readonly placeholder="Hasil akan muncul di sini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Tool 5: Color Picker -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="tool-title">Color Picker & Converter</h3>
+                    <p class="tool-desc">Pilih warna dan konversi ke berbagai format</p>
+                    
+                    <div class="input-group">
+                        <label>Pilih Warna:</label>
+                        <input type="color" id="colorPicker" value="#3498db">
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="hexValue" placeholder="Hex Color" readonly>
+                        <input type="text" id="rgbValue" placeholder="RGB Color" readonly style="margin-top: 10px;">
+                        <input type="text" id="hslValue" placeholder="HSL Color" readonly style="margin-top: 10px;">
+                    </div>
+                    
+                    <button class="btn" onclick="copyColor('hex')">
+                        <i class="fas fa-copy"></i> Copy HEX
+                    </button>
+                </div>
+
+                <!-- Tool 6: Text Analyzer -->
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="tool-title">Text Analyzer</h3>
+                    <p class="tool-desc">Analisis teks: hitung kata, karakter, dll.</p>
+                    
+                    <div class="input-group">
+                        <textarea id="textAnalyzer" placeholder="Masukkan teks untuk dianalisis..."></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="analyzeText()">
+                        <i class="fas fa-chart-pie"></i> Analisis Teks
+                    </button>
+                    
+                    <div id="textStats" class="result-box">
+                        <!-- Hasil analisis akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB ABOUT -->
+        <div id="about" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i> Tentang Orbix Community
+            </h2>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-users"></i> Siapa Kami?</h3>
+                <p>Orbix Community adalah komunitas developer, software engineer, dan cybersecurity enthusiast yang berdedikasi untuk mengembangkan solusi teknologi inovatif. Kami terdiri dari profesional dan pemula yang bersemangat dalam dunia pemrograman dan keamanan digital.</p>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-cogs"></i> Keahlian Kami</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Web Development</span>
+                    <span class="skill-tag">Mobile Apps</span>
+                    <span class="skill-tag">Cybersecurity</span>
+                    <span class="skill-tag">Data Science</span>
+                    <span class="skill-tag">AI & Machine Learning</span>
+                    <span class="skill-tag">DevOps</span>
+                    <span class="skill-tag">UI/UX Design</span>
+                    <span class="skill-tag">Blockchain</span>
+                    <span class="skill-tag">Cloud Computing</span>
+                    <span class="skill-tag">Database Management</span>
+                </div>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-project-diagram"></i> Proyek Kami</h3>
+                <p>Kami telah mengembangkan berbagai proyek open source, tools developer, dan solusi keamanan yang digunakan oleh ribuan developer di seluruh dunia. Fokus kami adalah membuat teknologi yang accessible, aman, dan bermanfaat bagi komunitas.</p>
+            </div>
+        </div>
+
+        <!-- TAB VISION -->
+        <div id="vision" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-bullseye"></i> Visi & Misi
+            </h2>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-eye"></i> Visi Kami</h3>
+                <p>Menjadi komunitas teknologi terdepan yang mendorong inovasi, kolaborasi, dan peningkatan keterampilan di bidang software engineering dan cybersecurity di Indonesia dan global.</p>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-tasks"></i> Misi Kami</h3>
+                <ul style="padding-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;">Membangun ekosistem developer yang saling mendukung dan berkolaborasi</li>
+                    <li style="margin-bottom: 10px;">Mengembangkan tools dan sumber daya open source untuk komunitas</li>
+                    <li style="margin-bottom: 10px;">Meningkatkan kesadaran dan kemampuan cybersecurity di Indonesia</li>
+                    <li style="margin-bottom: 10px;">Menyediakan platform pembelajaran dan pengembangan karir di bidang teknologi</li>
+                    <li style="margin-bottom: 10px;">Berkontribusi pada proyek-proyek teknologi yang berdampak sosial positif</li>
+                </ul>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-handshake"></i> Nilai Kami</h3>
+                <p><strong>Kolaborasi:</strong> Kami percaya kerja tim menghasilkan solusi terbaik</p>
+                <p><strong>Inovasi:</strong> Terus mencari cara baru untuk menyelesaikan masalah</p>
+                <p><strong>Edukasi:</strong> Berbagi pengetahuan untuk kemajuan bersama</p>
+                <p><strong>Keamanan:</strong> Prioritas utama dalam setiap pengembangan</p>
+                <p><strong>Open Source:</strong> Membangun teknologi yang accessible untuk semua</p>
+            </div>
+        </div>
+
+        <!-- TAB CODING -->
+        <div id="coding" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-laptop-code"></i> Coding Resources
+            </h2>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-book"></i> Belajar Pemrograman</h3>
+                <p>Resource gratis untuk belajar coding dari pemula hingga expert:</p>
+                <div class="skill-list">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Flutter</span>
+                </div>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-shield-alt"></i> Cybersecurity Learning</h3>
+                <p>Materi pembelajaran keamanan siber:</p>
+                <ul style="padding-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 8px;">Ethical Hacking Fundamentals</li>
+                    <li style="margin-bottom: 8px;">Network Security & Penetration Testing</li>
+                    <li style="margin-bottom: 8px;">Web Application Security (OWASP Top 10)</li>
+                    <li style="margin-bottom: 8px;">Cryptography & Secure Communications</li>
+                    <li style="margin-bottom: 8px;">Digital Forensics & Incident Response</li>
+                </ul>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-toolbox"></i> Developer Tools</h3>
+                <p>Tools yang kami rekomendasikan untuk developer:</p>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                    <div>
+                        <h4>Code Editors</h4>
+                        <p>VS Code, IntelliJ, Sublime Text</p>
+                    </div>
+                    <div>
+                        <h4>Version Control</h4>
+                        <p>Git, GitHub, GitLab</p>
+                    </div>
+                    <div>
+                        <h4>API Testing</h4>
+                        <p>Postman, Insomnia</p>
+                    </div>
+                    <div>
+                        <h4>Database</h4>
+                        <p>MySQL, MongoDB, PostgreSQL</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-code-branch"></i> Project Collaboration</h3>
+                <p>Bergabunglah dengan proyek open source kami di GitHub:</p>
+                <p style="margin-top: 10px;">Kontribusi welcome untuk semua level skill!</p>
+            </div>
+        </div>
+
+        <!-- TAB REGISTER -->
+        <div id="register" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-user-plus"></i> Bergabung dengan Orbix Community
+            </h2>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-hand-point-right"></i> Mengapa Bergabung?</h3>
+                <ul style="padding-left: 20px; margin-top: 15px;">
+                    <li style="margin-bottom: 10px;">Akses ke proyek open source eksklusif</li>
+                    <li style="margin-bottom: 10px;">Networking dengan developer & cybersecurity expert</li>
+                    <li style="margin-bottom: 10px;">Workshop & webinar gratis setiap bulan</li>
+                    <li style="margin-bottom: 10px;">Mentorship program untuk karir teknologi</li>
+                    <li style="margin-bottom: 10px;">Kesempatan berkontribusi pada proyek nyata</li>
+                </ul>
+            </div>
+            
+            <div class="mission-box" style="text-align: center;">
+                <h3><i class="fas fa-external-link-alt"></i> Daftar Sekarang</h3>
+                <p>Klik tombol di bawah untuk mendaftar ke Orbix Community:</p>
+                
+                <a href="https://orbixba92-blip.github.io/Pendaftaran-/" target="_blank" class="link-btn">
+                    <i class="fas fa-user-plus"></i> DAFTAR DI SINI
+                </a>
+                
+                <p style="margin-top: 20px; color: #666;">
+                    Formulir pendaftaran akan terbuka di tab baru. Isi data diri Anda dengan lengkap.
+                </p>
+            </div>
+            
+            <div class="mission-box">
+                <h3><i class="fas fa-question-circle"></i> Pertanyaan Umum</h3>
+                <p><strong>Q: Apakah ada biaya keanggotaan?</strong></p>
+                <p>A: Keanggotaan dasar gratis! Beberapa program premium mungkin berbayar.</p>
+                
+                <p><strong>Q: Level skill apa yang dibutuhkan?</strong></p>
+                <p>A: Semua level diterima, dari pemula sampai expert.</p>
+                
+                <p><strong>Q: Bagaimana cara kontribusi?</strong></p>
+                <p>A: Bisa melalui coding, dokumentasi, desain, testing, atau edukasi.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Orbix Community - Software Engineer Tools | Semua tools dibuat untuk tujuan edukasi dan produktivitas</p>
+            <p style="margin-top: 10px;">Kode etik developer: Build, Share, Protect</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Password Generator
+        document.getElementById('passLength').addEventListener('input', function() {
+            document.getElementById('lengthValue').textContent = this.value + ' karakter';
+        });
+
+        function generatePassword() {
+            const length = document.getElementById('passLength').value;
+            const includeUpper = document.getElementById('includeUpper').checked;
+            const includeLower = document.getElementById('includeLower').checked;
+            const includeNumbers = document.getElementById('includeNumbers').checked;
+            const includeSymbols = document.getElementById('includeSymbols').checked;
+            
+            let charset = '';
+            if (includeUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (includeLower) charset += 'abcdefghijklmnopqrstuvwxyz';
+            if (includeNumbers) charset += '0123456789';
+            if (includeSymbols) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (charset === '') {
+                alert('Pilih setidaknya satu tipe karakter!');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * charset.length);
+                password += charset[randomIndex];
+            }
+            
+            document.getElementById('generatedPassword').value = password;
+        }
+
+        function copyPassword() {
+            const passwordField = document.getElementById('generatedPassword');
+            if (passwordField.value) {
+                passwordField.select();
+                document.execCommand('copy');
+                alert('Password disalin ke clipboard!');
+            } else {
+                alert('Generate password terlebih dahulu!');
+            }
+        }
+
+        // URL Encoder/Decoder
+        function encodeURL() {
+            const input = document.getElementById('urlText').value;
+            if (input) {
+                document.getElementById('urlResult').value = encodeURIComponent(input);
+            } else {
+                alert('Masukkan teks terlebih dahulu!');
+            }
+        }
+
+        function decodeURL() {
+            const input = document.getElementById('urlText').value;
+            if (input) {
+                try {
+                    document.getElementById('urlResult').value = decodeURIComponent(input);
+                } catch {
+                    alert('URL tidak valid untuk decode!');
+                }
+            } else {
+                alert('Masukkan URL terlebih dahulu!');
+            }
+        }
+
+        // JSON Formatter
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value;
+            if (input) {
+                try {
+                    const parsed = JSON.parse(input);
+                    document.getElementById('jsonOutput').value = JSON.stringify(parsed, null, 2);
+                } catch (e) {
+                    alert('JSON tidak valid! Error: ' + e.message);
+                }
+            } else {
+                alert('Masukkan JSON terlebih dahulu!');
+            }
+        }
+
+        // Base64 Converter
+        function encodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            if (input) {
+                document.getElementById('base64Output').value = btoa(input);
+            } else {
+                alert('Masukkan teks terlebih dahulu!');
+            }
+        }
+
+        function decodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            if (input) {
+                try {
+                    document.getElementById('base64Output').value = atob(input);
+                } catch {
+                    alert('Base64 tidak valid!');
+                }
+            } else {
+                alert('Masukkan Base64 terlebih dahulu!');
+            }
+        }
+
+        // Color Picker
+        const colorPicker = document.getElementById('colorPicker');
+        const hexValue = document.getElementById('hexValue');
+        const rgbValue = document.getElementById('rgbValue');
+        const hslValue = document.getElementById('hslValue');
+
+        function updateColor() {
+            const color = colorPicker.value;
+            hexValue.value = color;
+            
+            // Convert hex to rgb
+            const r = parseInt(color.substr(1, 2), 16);
+            const g = parseInt(color.substr(3, 2), 16);
+            const b = parseInt(color.substr(5, 2), 16);
+            rgbValue.value = `rgb(${r}, ${g}, ${b})`;
+            
+            // Convert rgb to hsl
+            const hsl = rgbToHsl(r, g, b);
+            hslValue.value = `hsl(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%)`;
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255;
+            g /= 255;
+            b /= 255;
+            
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            
+            return [
+                Math.round(h * 360),
+                Math.round(s * 100),
+                Math.round(l * 100)
+            ];
+        }
+
+        colorPicker.addEventListener('input', updateColor);
+        updateColor(); // Initialize
+
+        function copyColor(type) {
+            let value;
+            if (type === 'hex') value = hexValue.value;
+            else if (type === 'rgb') value = rgbValue.value;
+            else value = hslValue.value;
+            
+            navigator.clipboard.writeText(value).then(() => {
+                alert(`Warna ${type.toUpperCase()} disalin!`);
+            });
+        }
+
+        // Text Analyzer
+        function analyzeText() {
+            const text = document.getElementById('textAnalyzer').value;
+            const stats = document.getElementById('textStats');
+            
+            if (!text) {
+                alert('Masukkan teks terlebih dahulu!');
+                return;
+            }
+            
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            const characters = text.length;
+            const charactersNoSpaces = text.replace(/\s/g, '').length;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+            
+            stats.innerHTML = `
+                <h4>Hasil Analisis:</h4>
+                <p><strong>Jumlah Kata:</strong> ${words.length}</p>
+                <p><strong>Jumlah Karakter:</strong> ${characters} (${charactersNoSpaces} tanpa spasi)</p>
+                <p><strong>Jumlah Kalimat:</strong> ${sentences}</p>
+                <p><strong>Jumlah Paragraf:</strong> ${paragraphs}</p>
+                <p><strong>Kata Terpanjang:</strong> ${words.reduce((a, b) => a.length > b.length ? a : b, '')}</p>
+            `;
+            
+            stats.classList.add('show');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate initial password
+            generatePassword();
+            
+            // Add sample JSON
+            document.getElementById('jsonInput').value = '{"nama":"Orbix Community","anggota":500,"tools":6,"aktif":true}';
+            
+            // Add sample text for analyzer
+            document.getElementById('textAnalyzer').value = 'Orbix Community adalah komunitas developer dan cybersecurity yang berfokus pada pengembangan tools open source dan edukasi teknologi. Mari bergabung dan berkontribusi!';
+        });
+    </script>
+</body>
+</html>
